@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --header-h: 76px;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white text-ink-900 font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss01';
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-extrabold tracking-tightest text-balance;
+  }
+
+  ::selection {
+    @apply bg-signal text-ink-900;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-signal ring-offset-2 ring-offset-white rounded-sm;
+  }
+
+  .dark-surface :focus-visible {
+    @apply ring-offset-ink-900;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-[.18em];
+  }
+
+  .eyebrow::before {
+    content: '';
+    @apply block h-[2px] w-6 bg-signal;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-none px-6 py-3.5 text-sm font-bold
+           uppercase tracking-[.08em] transition-all duration-200 select-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-signal text-ink-900 hover:bg-signal-400 active:translate-y-px;
+  }
+
+  .btn-dark {
+    @apply btn bg-ink-900 text-white hover:bg-brand-700 active:translate-y-px;
+  }
+
+  .btn-ghost {
+    @apply btn border border-current bg-transparent hover:bg-signal hover:border-signal hover:text-ink-900 active:translate-y-px;
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[.08em] transition-colors;
+  }
+
+  .hairline {
+    @apply border-steel-200;
+  }
+
+  .stripes {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 198, 41, 0.9) 0 10px,
+      transparent 10px 22px
+    );
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
